@@ -29,6 +29,27 @@
     });
   }
 
+  const heroVisual = document.querySelector('[data-hero-visual]');
+  const heroPizza = document.querySelector('[data-hero-pizza]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (heroVisual && heroPizza && !reducedMotion) {
+    heroVisual.addEventListener('pointermove', (event) => {
+      const rect = heroVisual.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      heroPizza.style.setProperty('--tilt-y', `${(x * 8).toFixed(2)}deg`);
+      heroPizza.style.setProperty('--tilt-x', `${(-y * 6).toFixed(2)}deg`);
+    }, { passive: true });
+    heroVisual.addEventListener('pointerleave', () => {
+      heroPizza.style.setProperty('--tilt-y', '0deg');
+      heroPizza.style.setProperty('--tilt-x', '0deg');
+    }, { passive: true });
+    window.addEventListener('scroll', () => {
+      const shift = Math.min(window.scrollY * 0.035, 18);
+      heroVisual.style.setProperty('--scroll-shift', `${shift}px`);
+    }, { passive: true });
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const target = document.querySelector(link.getAttribute('href'));

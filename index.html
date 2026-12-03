@@ -46,7 +46,16 @@
 
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-image"><img src="/assets/images/hero-pizza.jpg" alt="Fresh handmade pizza with a golden baked crust" fetchpriority="high"></div>
+      <div class="hero-image" data-hero-visual>
+        <span class="hero-ambient hero-ambient-one" aria-hidden="true"></span>
+        <span class="hero-ambient hero-ambient-two" aria-hidden="true"></span>
+        <span class="hero-shadow" aria-hidden="true"></span>
+        <div class="hero-pizza-float">
+          <div class="hero-pizza" data-hero-pizza>
+            <img src="/assets/images/hero-pizza.jpg" alt="Fresh handmade pizza with a golden baked crust" fetchpriority="high">
+          </div>
+        </div>
+      </div>
       <div class="container">
         <div class="hero-content">
           <p class="hero-kicker"><span class="pulse"></span> Okari Street · Boroko</p>
