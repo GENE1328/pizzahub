@@ -1,0 +1,8 @@
+{
+  "routes": [
+    {"path": "/", "title": "Pizza Hub Boroko — Home"},
+    {"path": "/menu.html", "title": "Our Menu — Pizza Hub Boroko"},
+    {"path": "/about.html", "title": "About Us — Pizza Hub Boroko"},
+    {"path": "/location.html", "title": "Find Us — Pizza Hub Boroko"}
+  ]
+}
