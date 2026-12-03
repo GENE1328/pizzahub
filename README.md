@@ -14,9 +14,7 @@ Then open the local preview and check `/`, `/menu.html`, `/about.html`, and `/lo
 
 ## Cloudflare Pages deployment
 
-Create a Cloudflare Pages project and connect this repository (or upload the project directory). Use the project root as the build output directory. There is no build command; all HTML, CSS, JavaScript, JSON, XML, TXT, and asset files are already production-ready.
-
-If Cloudflare Pages asks for a build command, use `exit 0` and set the output directory to `/` or the repository root.
+Create a Cloudflare Pages project and connect this repository (or upload the project directory). Use `bash build.sh` as the build command and `dist` as the output directory. The build is dependency-free and copies all HTML, CSS, JavaScript, JSON, XML, TXT, favicon, and image assets into the publish directory.
 
 ## Content notes
 
