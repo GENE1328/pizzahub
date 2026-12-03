@@ -50,6 +50,64 @@
     }, { passive: true });
   }
 
+
+  // Cinematic scroll journey: exterior photo -> door -> interior
+  const journey = document.querySelector('.journey');
+  const stage = document.querySelector('[data-journey]');
+  if (journey && stage) {
+    if (reducedMotion) {
+      journey.classList.add('j-static');
+    } else {
+      const cam = stage.querySelector('[data-j-cam]');
+      const door = stage.querySelector('[data-j-door]');
+      const bloom = stage.querySelector('[data-j-bloom]');
+      const intro = stage.querySelector('[data-j-intro]');
+      const caption = stage.querySelector('[data-j-caption]');
+      const interior = stage.querySelector('.j-interior');
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      let vw = 0, vh = 0, W = 0, H = 0, left = 0, top = 0, dx = 0, dy = 0, ticking = false;
+      const layout = () => {
+        vw = stage.clientWidth; vh = stage.clientHeight;
+        W = Math.max(vw, vh * 4 / 3); H = W * 0.75;
+        const fx = W > vw * 1.2 ? 0.12 : 0.5;
+        left = -(W - vw) * fx; top = -(H - vh) * 0.65;
+        cam.style.width = W + 'px'; cam.style.height = H + 'px';
+        cam.style.left = left + 'px'; cam.style.top = top + 'px';
+        dx = W * 0.203; dy = H * 0.69;
+        cam.style.transformOrigin = dx + 'px ' + dy + 'px';
+      };
+      const frame = () => {
+        ticking = false;
+        const rect = journey.getBoundingClientRect();
+        const p = clamp(-rect.top / Math.max(1, rect.height - vh));
+        const e = ease(clamp(p / 0.58));
+        const s = 1 + 2.6 * e;
+        const tx = (vw / 2 - (left + dx)) * e;
+        const ty = (vh * 0.52 - (top + dy)) * e;
+        cam.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+        cam.style.opacity = (1 - clamp((p - 0.52) / 0.14)).toFixed(3);
+        door.style.opacity = clamp((p - 0.28) / 0.22).toFixed(3);
+        bloom.style.opacity = (clamp(1 - Math.abs(p - 0.56) / 0.12) * 0.9).toFixed(3);
+        const ip = clamp((p - 0.5) / 0.5);
+        interior.style.opacity = clamp((p - 0.5) / 0.14).toFixed(3);
+        interior.style.transform = 'scale(' + (1 + 0.07 * ease(ip)).toFixed(3) + ')';
+        const io = 1 - clamp(p / 0.12);
+        intro.style.opacity = io.toFixed(3);
+        intro.style.transform = 'translate3d(0,' + ((1 - io) * -24).toFixed(1) + 'px,0)';
+        intro.style.visibility = io < 0.02 ? 'hidden' : 'visible';
+        const co = clamp((p - 0.74) / 0.14);
+        caption.style.opacity = co.toFixed(3);
+        caption.style.transform = 'translate3d(0,' + ((1 - co) * 24).toFixed(1) + 'px,0)';
+        caption.style.visibility = co < 0.02 ? 'hidden' : 'visible';
+      };
+      const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+      layout(); frame();
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', () => { layout(); request(); });
+    }
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       const target = document.querySelector(link.getAttribute('href'));
