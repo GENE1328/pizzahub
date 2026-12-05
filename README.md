@@ -18,7 +18,7 @@ Create a Cloudflare Pages project and connect this repository (or upload the pro
 
 ## Content notes
 
-The menu intentionally remains category-level until Pizza Hub provides a confirmed itemised menu and pricing. Food imagery is illustrative neutral photography; replace the image paths in the page markup with Pizza Hub's own photos when available.
+The menu intentionally remains category-level until Pizza Hub provides a confirmed itemised menu and pricing. Food imagery uses the supplied Pizza Hub photos. Fonts (Fraunces, Manrope) are self-hosted in `assets/fonts`.
 
 Verified contact destinations included in the site:
 

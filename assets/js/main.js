@@ -29,9 +29,76 @@
     });
   }
 
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+  const journeyEl = document.querySelector('.journey');
+  const parallaxItems = [...document.querySelectorAll('[data-parallax]')];
+  const visibleParallax = new Set();
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  // Page transition: red wipe on internal navigation
+  const wipe = document.createElement('div');
+  wipe.className = 'page-wipe';
+  wipe.setAttribute('aria-hidden', 'true');
+  wipe.textContent = 'PIZZA HUB';
+  body.appendChild(wipe);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) wipe.classList.remove('on'); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || reduce) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/^https?:|^file:/.test(url.protocol)) return;
+    if (url.pathname === location.pathname && (url.hash || url.search === location.search)) return;
+    e.preventDefault();
+    wipe.classList.add('on');
+    setTimeout(() => { location.href = a.href; }, 460);
+  });
+
+  // Scroll-driven UI: header state, parallax, back-to-top
+  const backTop = document.querySelector('.back-top');
+  const updateScroll = () => {
+    ticking = false;
+    const y = window.scrollY;
+    const vh = window.innerHeight;
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 30);
+      const inJourney = journeyEl && journeyEl.getBoundingClientRect().bottom > vh * 0.5;
+      if (!body.classList.contains('menu-open')) {
+        if (y > lastY + 6 && y > 520 && !inJourney) { header.classList.add('is-hidden'); root.classList.add('header-hidden'); }
+        else if (y < lastY - 6 || y <= 520 || inJourney) { header.classList.remove('is-hidden'); root.classList.remove('header-hidden'); }
+      }
+    }
+    lastY = y;
+    if (backTop) backTop.classList.toggle('visible', y > 640);
+    if (!reduce) {
+      visibleParallax.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        const speed = parseFloat(el.dataset.parallax) || 0.07;
+        const max = r.height * 0.065;
+        const shift = Math.max(-max, Math.min(max, (r.top + r.height / 2 - vh / 2) * -speed));
+        el.style.setProperty('--py', shift.toFixed(1) + 'px');
+      });
+    }
+  };
+  const requestScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); } };
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+  if ('IntersectionObserver' in window && parallaxItems.length && !reduce) {
+    const pio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? visibleParallax.add(en.target) : visibleParallax.delete(en.target)));
+      requestScroll();
+    }, { rootMargin: '120px 0px' });
+    parallaxItems.forEach((el) => pio.observe(el));
+  }
+  updateScroll();
+
   const heroVisual = document.querySelector('[data-hero-visual]');
   const heroPizza = document.querySelector('[data-hero-pizza]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = reduce;
   if (heroVisual && heroPizza && !reducedMotion) {
     heroVisual.addEventListener('pointermove', (event) => {
       const rect = heroVisual.getBoundingClientRect();
@@ -117,7 +184,7 @@
     });
   });
 
-  const revealItems = document.querySelectorAll('.reveal, .stagger');
+  const revealItems = document.querySelectorAll('.reveal, .stagger, .img-reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, instance) => {
       entries.forEach((entry) => {
@@ -141,15 +208,11 @@
       menuCards.forEach((card) => {
         const show = category === 'all' || card.dataset.category === category;
         card.classList.toggle('is-hidden', !show);
+        card.classList.remove('pop');
+        if (show) { void card.offsetWidth; card.classList.add('pop'); }
       });
     });
   });
 
-  const backTop = document.querySelector('.back-top');
-  if (backTop) {
-    const setBackTop = () => backTop.classList.toggle('visible', window.scrollY > 640);
-    window.addEventListener('scroll', setBackTop, { passive: true });
-    setBackTop();
-    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
+  if (backTop) backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 })();
