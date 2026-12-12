@@ -124,13 +124,25 @@
   if (journey && stage) {
     if (reducedMotion) {
       journey.classList.add('j-static');
+      const room = stage.querySelector('.j-interior');
+      if (room) {
+        const section = document.createElement('section');
+        section.className = 'counter-room';
+        section.setAttribute('aria-label', 'Inside Pizza Hub: the counter and menu boards');
+        section.appendChild(room);
+        journey.after(section);
+      }
     } else {
       const cam = stage.querySelector('[data-j-cam]');
       const door = stage.querySelector('[data-j-door]');
       const bloom = stage.querySelector('[data-j-bloom]');
       const intro = stage.querySelector('[data-j-intro]');
       const caption = stage.querySelector('[data-j-caption]');
+      const caption2 = stage.querySelector('[data-j-caption2]');
+      const shade = stage.querySelector('.j-shade');
       const interior = stage.querySelector('.j-interior');
+      const scene = stage.querySelector('[data-j-scene]');
+      let sceneH = 0;
       const clamp = (v) => Math.min(1, Math.max(0, v));
       const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       let vw = 0, vh = 0, W = 0, H = 0, left = 0, top = 0, dx = 0, dy = 0, ticking = false;
@@ -143,6 +155,7 @@
         cam.style.left = left + 'px'; cam.style.top = top + 'px';
         dx = W * 0.203; dy = H * 0.69;
         cam.style.transformOrigin = dx + 'px ' + dy + 'px';
+        sceneH = scene.offsetHeight;
       };
       const frame = () => {
         ticking = false;
@@ -156,20 +169,30 @@
         cam.style.opacity = (1 - clamp((p - 0.52) / 0.14)).toFixed(3);
         door.style.opacity = clamp((p - 0.28) / 0.22).toFixed(3);
         bloom.style.opacity = (clamp(1 - Math.abs(p - 0.56) / 0.12) * 0.9).toFixed(3);
-        const ip = clamp((p - 0.5) / 0.5);
-        interior.style.opacity = clamp((p - 0.5) / 0.14).toFixed(3);
-        interior.style.transform = 'scale(' + (1 + 0.07 * ease(ip)).toFixed(3) + ')';
+        // Inside: fade in at the counter, settle, then tilt up to the TV boards
+        const ip = clamp((p - 0.5) / 0.16);
+        interior.style.opacity = clamp((p - 0.5) / 0.12).toFixed(3);
+        interior.style.transform = 'scale(' + (1.1 - 0.1 * ease(ip)).toFixed(3) + ')';
+        const tilt = ease(clamp((p - 0.68) / 0.22));
+        scene.style.transform = 'translate3d(0,' + (-(sceneH - vh) * (1 - tilt)).toFixed(1) + 'px,0)';
+        shade.style.opacity = (1 - clamp((p - 0.5) / 0.12)).toFixed(3);
+        stage.classList.toggle('is-inside', p > 0.88);
         const io = 1 - clamp(p / 0.12);
         intro.style.opacity = io.toFixed(3);
         intro.style.transform = 'translate3d(0,' + ((1 - io) * -24).toFixed(1) + 'px,0)';
         intro.style.visibility = io < 0.02 ? 'hidden' : 'visible';
-        const co = clamp((p - 0.74) / 0.14);
-        caption.style.opacity = co.toFixed(3);
-        caption.style.transform = 'translate3d(0,' + ((1 - co) * 24).toFixed(1) + 'px,0)';
-        caption.style.visibility = co < 0.02 ? 'hidden' : 'visible';
+        const c1 = Math.min(clamp((p - 0.6) / 0.07), 1 - clamp((p - 0.72) / 0.07));
+        caption.style.opacity = c1.toFixed(3);
+        caption.style.transform = 'translate3d(0,' + ((1 - c1) * -20).toFixed(1) + 'px,0)';
+        caption.style.visibility = c1 < 0.02 ? 'hidden' : 'visible';
+        const c2 = clamp((p - 0.88) / 0.07);
+        caption2.style.opacity = c2.toFixed(3);
+        caption2.style.transform = 'translate3d(0,' + ((1 - c2) * 24).toFixed(1) + 'px,0)';
+        caption2.style.visibility = c2 < 0.02 ? 'hidden' : 'visible';
       };
       const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
       layout(); frame();
+      window.addEventListener('load', () => { layout(); request(); });
       window.addEventListener('scroll', request, { passive: true });
       window.addEventListener('resize', () => { layout(); request(); });
     }
