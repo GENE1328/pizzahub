@@ -600,3 +600,48 @@ html.header-hidden .menu-filter-bar { top: 0; }
 .tent span { top: 30%; right: 24%; left: 24%; font-size: clamp(.62rem, .9vw, .9rem); }
 .j-skip { transition: opacity 300ms ease; }
 .is-inside .j-skip { opacity: 0; pointer-events: none; }
+
+/* ---------- Hero: Hawaiian pizza made from frames ---------- */
+.hero-shadow { display: none; }
+.hero-pizza-float.hero-sequence { width: min(56vw, 900px); aspect-ratio: auto; animation: none; transform: none; }
+.hero-sequence .hero-pizza { position: relative; aspect-ratio: 16 / 9; transform: none; transition: none; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 68%, transparent 100%); }
+.hero-sequence .pz-poster, .hero-sequence .pz-canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; object-fit: cover; transform: none; }
+.hero-sequence .pz-canvas[hidden] { display: none; }
+.pz-bar { position: relative; width: 46%; height: 2px; margin: .4rem auto 0; background: rgba(243, 234, 215, .16); }
+.pz-bar span { position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+.pz-replay { position: absolute; right: 8%; bottom: 0; min-height: 2.75rem; padding: .6rem 1.1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(11, 10, 9, .65); color: var(--cream); font-size: .72rem; font-weight: 800; letter-spacing: .1em; cursor: pointer; }
+.pz-replay[hidden] { display: none; }
+.pz-replay:hover { border-color: var(--gold); color: var(--gold); }
+@media (max-width: 1000px) {
+  .hero-pizza-float.hero-sequence { width: min(108vw, 780px); margin: 5rem -8vw 0 0; }
+}
+@media (max-width: 640px) {
+  .hero-pizza-float.hero-sequence { width: 120vw; margin: 4.5rem -16vw 0 0; }
+  .hero-content { padding-top: calc(62vw + 7.5rem); }
+  .pz-replay { right: 14%; }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .hero-pizza-float.hero-sequence { width: min(100vw, 760px); margin: 5rem 0 0 0; }
+  .hero-image { place-items: start center; }
+  .hero-content { padding-top: calc(min(100vw, 760px) * .5625 + 6.5rem); }
+}
+@media (max-width: 640px) {
+  .hero-pizza-float.hero-sequence { width: 116vw; margin: 4.5rem -10vw 0 0; }
+  .hero-content { padding-top: calc(60vw + 7.5rem); }
+  .pz-replay { top: 0; right: auto; bottom: auto; left: calc(10vw + .6rem); }
+}
+
+/* ---------- Hero pizza: scroll-scrubbed ---------- */
+.hero-scroll { position: relative; height: 420vh; }
+.hero-scroll .hero { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; overflow: clip; }
+.hero-scroll.pz-static { height: auto; }
+.hero-scroll.pz-static .hero { position: relative; }
+.pz-replay { display: none; }
+.pz-hint { margin: .7rem 0 0; color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-align: center; transition: opacity 400ms ease; }
+.pz-static .pz-hint { display: none; }
+@media (max-width: 640px) {
+  .hero-scroll { height: 360vh; }
+  .hero-scroll .hero { min-height: 100svh; }
+  .hero-meta, .hero-side-note { display: none; }
+  .hero-content { padding-bottom: 2.4rem; }
+}
