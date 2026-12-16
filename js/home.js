@@ -195,7 +195,7 @@ let introStart = -1, introT = 0, introDone = false;
 const INTRO_LEN = 4.0;
 
 // ---------- smooth scroll ----------
-const lenis = (typeof Lenis !== 'undefined') ? new Lenis({ duration: 1.35, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, autoRaf: false }) : { get scroll() { return window.scrollY; }, raf() {}, scrollTo(t, o) { window.scrollTo({ top: typeof t === 'number' ? t : (document.querySelector(t) || document.body).offsetTop, behavior: 'smooth' }); } };
+const lenis = (typeof Lenis !== 'undefined') ? new Lenis({ duration: 1.35, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: !RM, autoRaf: false }) : { get scroll() { return window.scrollY; }, raf() {}, scrollTo(t, o) { window.scrollTo({ top: typeof t === 'number' ? t : (document.querySelector(t) || document.body).offsetTop, behavior: 'smooth' }); } };
 
 // ---------- UI refs ----------
 const s1a = $('s1a'), s1b = $('s1b'), s2t = $('s2t'), s3t = $('s3t');
@@ -203,6 +203,7 @@ const labs = [...document.querySelectorAll('.lab')], tags = [...document.querySe
 const arrs = [$('al'), $('ar')], dash = [...$('dash').children];
 function setO(el, o, y = 0) { el.style.opacity = o.toFixed(3); if (y !== null) el.style.translate = `0 ${y.toFixed(1)}px`; el.style.visibility = o > .002 ? 'visible' : 'hidden'; }
 
+let lastRK = '';
 function frame(now) {
   requestAnimationFrame(frame);
   const R = window.__REC;
@@ -215,6 +216,10 @@ function frame(now) {
     introT = R && R.intro != null ? R.intro : (now - introStart) / 1000;
     if (RM || introT >= INTRO_LEN || s > 0) introDone = true;
   }
+  // idle: nothing changed since the last drawn frame -> skip redraw (saves battery/CPU)
+  const rk = sc.toFixed(2) + '|' + (introDone ? 1 : introT.toFixed(3)) + '|' + (clips.A.loaded + clips.B.loaded + clips.C.loaded) + '|' + W + 'x' + H + '|' + document.fonts.status + '|' + (stillImg ? 1 : 0);
+  if (!R && rk === lastRK) return;
+  lastRK = rk;
   let A = null, B = null, m = 0, mask = 0;
   const st = clipState(s);
   if (!st) {

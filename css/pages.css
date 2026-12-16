@@ -7,3 +7,13 @@
 .page{padding-top:64px;min-height:70vh}
 body.inner #chat{bottom:26px}
 @media (max-width:820px){body.inner #chat{bottom:16px}}
+.shop{margin:0;padding:40px max(22px,calc((100vw - 1100px)/2)) 0}
+.shop .frame{background:radial-gradient(ellipse at 50% 40%,#26221c,#1b1a18);border:1px solid #3a3226;border-radius:14px;padding:clamp(14px,3vw,32px);display:grid;place-items:center}
+.shop img{display:block;width:100%;max-width:620px;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.shop + .info{padding-top:48px}
+
+/* scroll reveals (added by js/main.js; content stays visible if JS fails) */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .25s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (hover:hover){.info article.in:hover{border-color:var(--mus);transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}

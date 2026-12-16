@@ -49,3 +49,21 @@ footer.info{position:relative;background:var(--bg);padding:40px max(22px,calc((1
   #chat{right:16px;bottom:16px;width:52px;height:52px}
   #mnav{top:64px;padding:8px 18px 18px}
 }
+
+/* motion system: 200ms small, 300ms nav, 500ms reveals; one easing */
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+.links a,.pill,#mnav a,.btn svg{transition:color .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+#nav{transition:background-color .3s var(--ease);view-transition-name:nav}
+#chat{transition:transform .2s var(--ease)}
+@media (hover:hover){
+  .links a:hover,#mnav a:hover{color:var(--mus)}
+  .pill:hover{background:var(--mus);color:#17130F}
+  .btn:hover svg{transform:translateX(3px)}
+  #chat:hover{transform:scale(1.06)}
+}
+a:focus-visible,button:focus-visible{outline:2px solid var(--mus);outline-offset:3px;border-radius:4px}
+#mnav:not([hidden]){animation:mnin .22s var(--ease)}
+@keyframes mnin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}@view-transition{navigation:none}}
