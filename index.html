@@ -3,32 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title>Pizza Hub Boroko — Handmade pizza, open 24 hours</title>
-<meta name="description" content="Handmade pizza, made to order at Pizza Hub Boroko on Okari Street, Port Moresby. Open 24 hours a day, 7 days a week.">
+<meta name="description" content="Handmade pizza, made to order in Boroko. Open 24 hours. Fresh dough, classic and signature flavours. Dine in or take away on Okari Street.">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 <nav id="nav">
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
-  <a class="mark" href="index.html" aria-label="Pizza Hub" aria-current="page">PIZZA HUB</a>
-  <a class="logo" href="index.html" aria-label="Pizza Hub" aria-current="page">PIZZA HUB</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
+  <a class="mark" href="index.html" aria-label="Pizza Hub">PIZZA HUB</a>
+  <a class="logo" href="index.html" aria-label="Pizza Hub">PIZZA HUB</a>
   <div class="links sans"><a href="menu.html">PIZZAS</a><a href="meals.html">MEALS</a><a href="drinks.html">SIDES &amp; DRINKS</a></div>
   <a class="pill navcta" href="visit.html">FIND US</a>
-  <svg class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg>
+  <svg class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg>
 </nav>
-<div id="drawer" aria-hidden="true">
-  <a href="index.html" class="active" aria-current="page">HOME</a>
-  <a href="menu.html">PIZZAS</a>
-  <a href="meals.html">MEALS</a>
-  <a href="drinks.html">SIDES &amp; DRINKS</a>
-  <a href="visit.html">FIND US</a>
-</div>
-
+<div id="mnav" hidden><a href="menu.html">PIZZAS</a><a href="meals.html">MEALS</a><a href="drinks.html">SIDES &amp; DRINKS</a><a href="visit.html">FIND US</a></div>
 <section id="story">
   <div id="stage">
-    <img id="plate" alt="Six handmade pizzas from the Pizza Hub house menu" crossorigin="anonymous">
+    <img id="plate" alt="">
     <canvas id="cv"></canvas>
 
     <div class="ui" id="u1">
@@ -74,11 +66,9 @@
     <div class="dash" id="dash"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
-
 <footer class="info">© Pizza Hub Boroko · Okari Street, Port Moresby</footer>
 <button id="chat" aria-label="Message us on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></button>
-
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/lenis.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/home.js"></script>
 </body>

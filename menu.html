@@ -3,45 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title>Handmade Pizzas — Pizza Hub Boroko</title>
-<meta name="description" content="Fresh handmade dough with classic, signature, and salami pizza flavours at Pizza Hub Boroko. Please allow at least 15 minutes for preparation.">
+<meta name="description" content="Handmade pizzas at Pizza Hub Boroko: classic flavours, signature flavours and salami on fresh dough. Please allow at least 15 minutes for preparation.">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="page-wrap">
+<body class="inner">
 <nav id="nav" class="solid">
-  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   <a class="mark" href="index.html" aria-label="Pizza Hub">PIZZA HUB</a>
   <a class="logo" href="index.html" aria-label="Pizza Hub">PIZZA HUB</a>
-  <div class="links sans"><a href="menu.html" class="active" aria-current="page">PIZZAS</a><a href="meals.html">MEALS</a><a href="drinks.html">SIDES &amp; DRINKS</a></div>
+  <div class="links sans"><a href="menu.html" class="on" aria-current="page">PIZZAS</a><a href="meals.html">MEALS</a><a href="drinks.html">SIDES &amp; DRINKS</a></div>
   <a class="pill navcta" href="visit.html">FIND US</a>
-  <svg class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg>
+  <svg class="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg>
 </nav>
-<div id="drawer" aria-hidden="true">
-  <a href="index.html">HOME</a>
-  <a href="menu.html" class="active" aria-current="page">PIZZAS</a>
-  <a href="meals.html">MEALS</a>
-  <a href="drinks.html">SIDES &amp; DRINKS</a>
-  <a href="visit.html">FIND US</a>
-</div>
-
-<main>
-  <section class="info" id="menu">
-    <div class="eb">HANDMADE PIZZAS</div>
-    <h1>Made fresh.</h1>
-    <div class="grid">
-      <article><h3>Classic flavours</h3><p>Fresh handmade dough with classic toppings.</p></article>
-      <article><h3>Signature flavours</h3><p>Our own combinations. Ask at the counter.</p></article>
-      <article><h3>Salami</h3><p>A favourite topping on fresh dough.</p></article>
-    </div>
-    <p class="note">Please allow at least 15 minutes for preparation.</p>
-  </section>
+<div id="mnav" hidden><a href="menu.html" class="on" aria-current="page">PIZZAS</a><a href="meals.html">MEALS</a><a href="drinks.html">SIDES &amp; DRINKS</a><a href="visit.html">FIND US</a></div>
+<main class="page">
+<section class="info" id="menu"><div class="eb">HANDMADE PIZZAS</div><h2>Made fresh.</h2><div class="grid"><article><h3>Classic flavours</h3><p>Fresh handmade dough with classic toppings.</p></article><article><h3>Signature flavours</h3><p>Our own combinations. Ask at the counter.</p></article><article><h3>Salami</h3><p>A favourite topping on fresh dough.</p></article></div><p class="note">Please allow at least 15 minutes for preparation.</p></section>
 </main>
-
 <footer class="info">© Pizza Hub Boroko · Okari Street, Port Moresby</footer>
 <button id="chat" aria-label="Message us on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg></button>
-
 <script src="js/main.js"></script>
 </body>
 </html>
